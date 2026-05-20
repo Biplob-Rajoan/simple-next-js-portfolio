@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+
+    /* Light mode */
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f8f8f7;
+    --color-surface-elevated: #f0efed;
+    --color-border: #e5e4e0;
+    --color-border-subtle: #eeede9;
+    --color-text-primary: #1a1917;
+    --color-text-secondary: #4a4845;
+    --color-text-muted: #8a8784;
+    --color-accent: #1a1917;
+    --color-accent-hover: #000000;
+    --color-accent-muted: #f0efed;
+  }
+
+  .dark {
+    --color-surface: #0f0f0e;
+    --color-surface-subtle: #161614;
+    --color-surface-elevated: #1e1e1b;
+    --color-border: #2a2a27;
+    --color-border-subtle: #222220;
+    --color-text-primary: #f0efe9;
+    --color-text-secondary: #b0afa8;
+    --color-text-muted: #6a6965;
+    --color-accent: #f0efe9;
+    --color-accent-hover: #ffffff;
+    --color-accent-muted: #1e1e1b;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-text-primary;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-accent text-surface;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-subtle;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-6xl mx-auto px-6 md:px-8 lg:px-12;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent text-surface text-sm font-medium rounded-full hover:bg-accent-hover transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-border text-text-primary text-sm font-medium rounded-full hover:bg-surface-elevated hover:border-text-muted transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  .card {
+    @apply bg-surface-subtle border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-text-muted hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-subtle border border-border rounded-xl px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:border-text-secondary transition-colors text-sm;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-text-secondary mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface-elevated text-text-secondary border border-border;
+  }
+
+  .section-label {
+    @apply text-xs font-medium tracking-widest uppercase text-text-muted;
+  }
+
+  .divider {
+    @apply w-12 h-px bg-border my-6;
+  }
+
+  /* Rich text content styles */
+  .prose-custom {
+    @apply text-text-secondary leading-relaxed;
+  }
+  .prose-custom h1, .prose-custom h2, .prose-custom h3 {
+    @apply text-text-primary font-display;
+  }
+  .prose-custom a {
+    @apply text-text-primary underline underline-offset-2;
+  }
+  .prose-custom code {
+    @apply bg-surface-elevated px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  .prose-custom pre {
+    @apply bg-surface-elevated p-4 rounded-xl overflow-x-auto;
+  }
+  .prose-custom blockquote {
+    @apply border-l-2 border-border pl-4 italic text-text-muted;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
